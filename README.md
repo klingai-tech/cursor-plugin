@@ -4,6 +4,8 @@ Generate images and videos, reuse Elements, and track Kling tasks from Cursor
 Agent chat. This is the **Global** plugin on the `main` branch, version **1.4.2**.
 Using a China account? See the [China plugin on the `cn` branch](https://github.com/klingai-tech/cursor-plugin/tree/cn).
 
+Creative requests first discover the complete tool declarations and remote workflow catalog, including text-only plans. Search misses, truncated results and incomplete declarations pause routing instead of enabling local fallback.
+
 ## Quick start
 
 ### 1. Install the plugin

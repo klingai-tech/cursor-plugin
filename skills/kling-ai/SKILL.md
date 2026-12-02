@@ -10,7 +10,13 @@ Use only the remote Global MCP configured by this plugin: `https://kling.ai/mcp/
 
 ## Request routing
 
-- Identify the current deliverable first. Prompt or storyboard work ends with the requested text and needs no MCP call. If a required generation asset is missing, ask for it, explain its role, and stop before discovery or upload. If the user asks for final settings, discover compatible live capabilities, present the settings, and wait for approval.
+Before applying creative guidance, follow [creative workflow routing](references/workflow-routing.md) for every new objective, including prompt-only writing, storyboards, and advertising plans. First check submission state: query a known `generationId` on its original connection; an attempted submission without a confirmed ID remains blocked. Reuse an existing `direct`, `bundled`, or `remote` route and its package/version and stage for continuation. Only an explicit request to preserve a completed plan and skip creative workflows selects direct execution; a detailed prompt alone does not.
+
+Obtain the configured connection's complete tool declarations, including all pagination. A search miss, similar-tool result, truncated result, or incomplete declaration does not prove that `skill_catalog` is absent. If complete declarations cannot be obtained, preserve the request and report the limitation, then pause routing before bundled creative steps. For text-only work, use currently accessible discovery without initiating login or querying models/credits.
+
+A loaded remote package owns creative instructions and required file reads; stop applying bundled creative guidance and defaults for that objective. Direct execution preserves the original prompt and confirmed settings and performs only necessary execution checks. The creative steps and defaults below apply only to the bundled route. Routing does not authorize generation, uploads, or extra deliverables.
+
+- Identify the current deliverable first. Prompt or storyboard work first completes read-only workflow discovery and routing, then ends with the requested text without model/credit queries, uploads or generation. If a required generation asset is missing, ask for it, explain its role, and stop before discovery or upload. If the user asks for final settings, discover compatible live capabilities, present the settings, and wait for approval.
 - For image prompts, creation, or editing, follow [kling-ai-generate-image](../kling-ai-generate-image/SKILL.md).
 - For video prompts, storyboards, generation, model selection, or motion transfer, follow [kling-ai-generate-video](../kling-ai-generate-video/SKILL.md). Include `omni_ref_video` (全能参考) in generation discovery when available, including for text-only video.
 - Keep uploads, Elements, motion-library browsing, account operations, credit checks, and task status in this Skill. It also supplies the shared connection, billing, submission, and result rules for both generation Skills.
