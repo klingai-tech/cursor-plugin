@@ -5,6 +5,9 @@ description: Write Kling AI and 可灵 video prompts or storyboards, prepare fin
 
 # Kling AI video generation
 
+Before using the creative rules below, follow [creative workflow routing](../kling-ai/references/workflow-routing.md), including prompt-only work and direct Skill invocation. Continue an existing route without rediscovery. A selected remote package owns the objective; stop using bundled creative guidance and follow its entry and required files. On `direct`, preserve the original prompt/settings and use execution checks only. Apply the creative defaults below only on `bundled`. Incomplete tool discovery or catalog/read failure blocks automatic local fallback.
+
+
 Deliver the user's current step under the [core Kling Skill](../kling-ai/SKILL.md).
 
 - **Prompt or storyboard only.** Use [motion and shots](references/motion-and-shots.md) to decide whether the supplied prompt needs changes or to plan new material. Return the requested creative text and finish without MCP calls, submission settings, or offers to generate.
