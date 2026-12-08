@@ -1,7 +1,7 @@
 # 可灵 AI Cursor 插件
 
-在 Cursor 的 Agent 对话中生成图片和视频、复用主体、查询任务进度。
-这是 `cn` 分支的**国内版**，版本 **1.4.2**。使用国际站账号请前往
+在 Cursor 的 Agent 对话中生成图片、视频和音频、复用主体、查询任务进度。
+这是 `cn` 分支的**国内版**，版本 **1.5.0**。使用国际站账号请前往
 [`main` 分支](https://github.com/klingai-tech/cursor-plugin/tree/main)。
 
 创作请求（包括只写提示词或分镜）会先读取完整的工具声明，再查询远程工作流目录。工具搜索未命中、结果被截断或声明不完整时，插件会暂停选择工作流。
@@ -91,6 +91,7 @@ Copy-Item -Recurse -Force -Path .cursor-plugin, assets, rules, skills, mcp.json,
 - [可灵图片 4.0](https://kling.ai/quickstart/kling-image-4-user-guide)支持原生 8K 和连续组图模式，单次最多生成 10 张连贯图片。
 - 可灵 4.0 支持文生视频、首尾帧与中间关键帧，以及使用图片、视频、音频和主体的全能参考。支持 3–30 秒，默认 720p。可用 1080p 或 4K 的账号可在文生视频、图生视频和全能参考中开启 HDR 输出。
 - 可灵 4.0 Flash 支持文生视频、单首帧图生视频，以及使用图片、视频和主体的全能参考。支持 3–20 秒、720p。
+- 可灵 Audio 1.0：快速模式生成混音，专业模式支持编辑和四轨输出。完成后可按任务编号下载 MP3 或 WAV。可用模式以当前账号返回的能力为准。
 - 两款视频模型的全能参考均支持智能分镜。同步生成声音和保留原视频音频最多启用一项。实际可用模型、参数、素材上限和计费信息以当前账号为准。
 - 支持素材上传、主体管理、动作库、灵感值查询和任务查询。生成前确认计费设置，每次确认对应一次提交，结果卡片可用时自动刷新。
 
@@ -104,6 +105,7 @@ Copy-Item -Recurse -Force -Path .cursor-plugin, assets, rules, skills, mcp.json,
 | 核心 Skill | `skills/kling-ai/` | `/kling-ai` 入口、授权、账号、素材、主体和任务查询 |
 | 图片 Skill | `skills/kling-ai-generate-image/` | 图片生成、提示词和质量检查 |
 | 视频 Skill | `skills/kling-ai-generate-video/` | 视频、动作控制、时长和镜头规划 |
+| 音频 Skill | `skills/kling-ai-generate-audio/` | 对白、音效、音乐、音色绑定、音频编辑与分轨下载 |
 
 ## 生成流程
 

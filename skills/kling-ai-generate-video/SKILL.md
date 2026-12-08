@@ -31,6 +31,7 @@ Read [scene patterns](references/scene-patterns.md) for product, advertising, so
 
 - Element use requires explicit support for its resource type and binding argument in the selected model; do not infer it from the entry point name.
 - Image-to-video and omni reference distinguish first frame, tail frame, keyframes, identity or product reference, style, video, and audio. Pass only roles declared by the selected model and satisfy all conditional combination limits. Pure-text omni reference requires a model that permits no media input.
+- 全能参考视频使用已保存音色时，按[音色库流程](../kling-ai/references/asset-workflows.md)取得 ID，核对当前槽位支持 `VOICE_ID`。
 - Check audio inputs, generated sound, and source-audio retention separately using the selected model's live fields. Apply its sound dependencies and shot controls as described in [model parameters](../kling-ai/references/model-parameters.md). Report the settings actually sent and claim audio or video quality only after inspecting the result.
 - Motion control requires a subject image. Choose exactly one motion source - a motion-library ID or a source video - as directed by the live tool. Use the core asset workflow to resolve library IDs and validate motion direction and duration.
 - A multi-shot plan is one confirmed video task. Do not submit one generation per shot unless the user explicitly approves separate tasks.
