@@ -16,7 +16,7 @@ For text-driven video, query the discovered `text_to_video` and `omni_ref_video`
 
 ## 音频候选
 
-新作品发现 `text_to_audio`，已有专业作品的编辑发现 `audio_edit`。通过 `who_am_i` 核对模型、模式、数量、提示词上限与音色槽位。独立音频使用音频工具；视频模型的声音能力只适用于视频。
+调用 `text_to_audio`、`audio_edit`、`voice_*` 或在 `omni_ref_video` 中绑定 `VOICE_ID` 之前（尤其是 `voice_create` 上传本地文件之前），必须先检查实时 `tools/list` 与 `who_am_i`。新作品发现 `text_to_audio`，已有专业作品的编辑发现 `audio_edit`，并通过 `who_am_i` 核对模型、模式、数量、提示词上限与音色槽位。若对应工具未出现在 `tools/list`、`who_am_i` 未返回该工具的模型，或服务端返回灰度/白名单/权限拒绝，直接向用户说明该功能正在灰度放量、当前账号暂未开放并停止（不要重新登录、不要切换站点/渠道、不要重试，也不要调用 `feedback`）。独立音频使用音频工具；视频模型的声音能力只适用于视频。
 
 ## Selection and visibility
 

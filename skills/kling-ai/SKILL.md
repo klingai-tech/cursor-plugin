@@ -66,8 +66,8 @@ Read [asset workflows](references/asset-workflows.md) for Elements, the motion l
 For image and video, apply the following defaults only when the user has not specified another choice and the live model supports it:
 
 - Prefer full-quality models. Use Turbo, fast, or low-cost modes when the user prioritizes drafts, speed, or credit savings.
-- Images: prefer `2k` for normal delivery and `4k` for commercial or crop-heavy work; use `1k` for drafts or speed. Never lower a higher live default.
-- Videos: prefer `1080p` for normal delivery and supported `4k` for commercial or post-production work; use `720p` for drafts, cost, speed, or model limitations.
+- Images: prefer live-supported `2k` for normal delivery and `4k` only when declared by `who_am_i` for commercial or crop-heavy work; use `1k` for drafts or speed. Do not assume `4k` or `8K` is supported, and never lower a higher live default. If the user requests an unsupported resolution such as `4K` or `8K`, explain the limit and ask before changing resolution (never silently downgrade).
+- Videos: prefer live-supported `1080p` for normal delivery and `4k` only when declared by `who_am_i` for commercial or post-production work; use `720p` for drafts, cost, speed, or model limitations. Do not assume `4k` is supported; if the user requests an unsupported resolution such as `4K`, explain the limit and ask before changing resolution (never silently downgrade).
 - Generate one result unless more are requested. For video, use about 5 seconds for one action, about 10 seconds for two connected beats, and longer only when supported and needed. Motion-control duration comes from the selected source and live constraints.
 - Pass a requested ratio when supported, including with a first frame. If unspecified, infer it from the destination or preserve the first-frame composition for image-to-video when the live schema allows it.
 

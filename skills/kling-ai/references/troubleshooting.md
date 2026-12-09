@@ -28,6 +28,10 @@ OAuth discovery and client registration belong to the host. Do not require a cus
 - If the service says to retry with the same generation ID, look up the current submission's confirmed `generationId` using the [result rules](../SKILL.md#generation-and-results). An upload ID or a source image or video task number cannot stand in for it. If no ID belongs to this submission, preserve its trace ID and report that task creation and charging remain unconfirmed.
 - For diagnosis, compare available stages of the same request from upload response through Cursor's model input, original tool arguments, and outgoing MCP request. Record unavailable stages. Compare only redacted URL summaries and query parameter names. A `ResourceNotFound` error alone cannot identify the stage that failed.
 
+## 灰度放量 / 功能暂未对当前账号开放
+
+Audio 1.0 相关工具（`text_to_audio`、`audio_edit`、`voice_*`）以及 `omni_ref_video` 中的 `VOICE_ID` 绑定正在逐步灰度放量。在调用上述工具或为 `voice_create` 上传本地文件之前，必须先检查实时 `tools/list` 与 `who_am_i`。若工具未出现在 `tools/list`、`who_am_i` 未返回对应模型，或服务端返回灰度/白名单/权限拒绝，直接向用户说明该功能正在灰度放量、当前账号暂未开放并停止。不要让用户重新登录，不要切换站点或渠道，不要重试，也不要调用 `feedback`。
+
 ## Model capability mismatch
 
 If the user says a requested model is enabled but it is absent, follow [capability discovery](capability-discovery.md): finish all tool-list pages, include `omni_ref_video` for video when present, and query remaining generation entry points before concluding the model was not returned. Check the actual connection, endpoint, and MCP version, then refresh discovery. Another client's results or website membership do not replace this connection's account-scoped capabilities.
