@@ -16,7 +16,7 @@ For text-driven video, query the discovered `text_to_video` and `omni_ref_video`
 
 ## Audio candidates
 
-Discover `text_to_audio` for a new track or `audio_edit` for an existing professional work. Check `who_am_i` for a compatible model, its mode, count, prompt limits and voice slots. A standalone track needs an audio tool even when a video tool supports sound.
+Check live `tools/list` and `who_am_i` BEFORE calling `text_to_audio`, `audio_edit`, `voice_*`, or binding `VOICE_ID` in `omni_ref_video` (especially before `voice_create` so you do not upload local files unnecessarily). Discover `text_to_audio` for a new track or `audio_edit` for an existing professional work, and confirm `who_am_i` returns a compatible model with its mode, count, prompt limits, and voice slots. If the required tool is absent from `tools/list`, `who_am_i` returns no models for it, or the server returns a rollout, allowlist, or permission refusal, explain that the feature is rolling out gradually and is not yet enabled for this account, then stop without re-logging in, switching region/channel, retrying, or calling `feedback`. A standalone track needs an audio tool even when a video tool supports sound.
 
 ## Selection and visibility
 

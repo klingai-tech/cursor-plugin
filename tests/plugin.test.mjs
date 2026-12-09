@@ -19,14 +19,14 @@ test("suggested prompts cover Image 4.0, both 4.0 video models, HDR, motions, an
 
   for (const [heading, expected] of [
     ["Suggested prompts", [
-      /Kling Image 4\.0.*series of three 8K images in one request/,
+      /Kling Image 4\.0.*series of three images in one request/,
       /Kling 4\.0 to generate a 20.*1080p with HDR output/,
       /Kling 4\.0 Flash.*20-second, 720p/,
       /motion library/,
       /reusable Element/
     ]],
     ["推荐提示词", [
-      /可灵图片 4\.0 一次生成 3 张 8K 连续组图/,
+      /可灵图片 4\.0 一次生成 3 张连续组图/,
       /可灵 4\.0 生成一段 20 秒、1080p 的 HDR/,
       /可灵 4\.0 Flash.*首帧.*20 秒、720p/,
       /动作库/,
@@ -40,7 +40,7 @@ test("suggested prompts cover Image 4.0, both 4.0 video models, HDR, motions, an
     for (const [index, prompt] of prompts.entries()) {
       assert.ok(prompt.startsWith("- "));
       assert.match(prompt, expected[index]);
-      assert.doesNotMatch(prompt, /最新|latest|V4/i);
+      assert.doesNotMatch(prompt, /最新|latest|V4|8K/i);
     }
   }
 });

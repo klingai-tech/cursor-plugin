@@ -30,7 +30,7 @@ When the user leaves model selection open, prefer Kling Image 4.0 if the account
 
 ## Mode rules
 
-- For Kling Image 4.0 (可灵图片 4.0), check the selected tool's live support for the requested resolution and generation mode together. The model supports native 8K and up to 10 images in Series Mode, subject to the connected account's available settings. Use the exact live resolution value when requested.
+- For Kling Image 4.0 (可灵图片 4.0), check the selected tool's live `who_am_i` declaration for the requested resolution and generation mode together. Do not assume `8K` or `4K` is supported—defer to live `who_am_i` values. Series Mode supports up to 10 images when declared by the connected account. Use the exact live resolution value when requested; if the user asks for an unsupported resolution such as `4K` or `8K`, explain the limit and ask before changing resolution (never silently downgrade).
 - Element support follows the selected model's declared resource types and binding argument, not the entry point name.
 - Image-to-image may use one or more images with explicit roles. State the purpose of every image when multiple references are present.
 - For a coherent image series, choose a live model that explicitly supports series generation and the requested count. Set the model's declared count field and enable its series control when declared. Multiple output images alone do not establish series support. If no eligible model supports the requested settings together, explain the limitation before submission.
@@ -41,7 +41,7 @@ When the user leaves model selection open, prefer Kling Image 4.0 if the account
 
 ## Quality defaults
 
-- Prefer live-supported `2k` for normal delivery, `4k` for commercial work, advertising, fine materials, or crop-heavy post-production, and `1k` only for drafts, speed, or credit savings. Never lower a higher live default.
+- Prefer live-supported `2k` for normal delivery, `4k` only when declared by `who_am_i` for commercial work, advertising, fine materials, or crop-heavy post-production, and `1k` only for drafts, speed, or credit savings. Never assume `4k` or `8K` is supported and never lower a higher live default; if the user requests an unsupported resolution such as `4K` or `8K`, explain the limit and ask before changing resolution (never silently downgrade).
 - Infer ratio from destination: `1:1` for square social or product media, `4:5` for portrait feeds, `9:16` for stories or vertical covers, and `16:9` for banners or thumbnails.
 - Generate one image unless the user requests more.
 - Unless the user explicitly requests text inside the generated image, prefer a clean image with intentional copy-safe space.

@@ -28,6 +28,10 @@ OAuth discovery and client registration belong to the host. Do not require a cus
 - If the service says to retry with the same generation ID, look up the current submission's confirmed `generationId` using the [result rules](../SKILL.md#generation-and-results). An upload ID or a source image or video task number cannot stand in for it. If no ID belongs to this submission, preserve its trace ID and report that task creation and charging remain unconfirmed.
 - For diagnosis, compare available stages of the same request from upload response through Cursor's model input, original tool arguments, and outgoing MCP request. Record unavailable stages. Compare only redacted URL summaries and query parameter names. A `ResourceNotFound` error alone cannot identify the stage that failed.
 
+## Gradual rollout / feature not yet enabled
+
+Audio 1.0 tools (`text_to_audio`, `audio_edit`, `voice_*`) and `VOICE_ID` binding in `omni_ref_video` are rolling out gradually. Always check live `tools/list` and `who_am_i` before calling those tools or uploading local files for `voice_create`. If a tool is absent from `tools/list`, `who_am_i` returns no models for it, or the server returns a rollout, allowlist, or permission refusal, explain that the feature is rolling out gradually and is not yet enabled for this account, then stop. Do not ask the user to re-login, do not switch region or channel, do not retry, and do not call `feedback`.
+
 ## Model capability mismatch
 
 If the user says a requested model is enabled but it is absent, follow [capability discovery](capability-discovery.md): finish all tool-list pages, include `omni_ref_video` for video when present, and query remaining generation entry points before concluding the model was not returned. Check the actual connection, endpoint, and MCP version, then refresh discovery. Another client's results or website membership do not replace this connection's account-scoped capabilities.

@@ -38,7 +38,7 @@ value or supported input; build the result summary from those values afterward.
 ## HDR video output
 
 - Kling 4.0 declares string values `none` (default) and `hdr`. Enable HDR only when the user requests HDR output and the selected tool/model pair advertises it. Use the live default when the user leaves HDR unspecified.
-- HDR requires `1080p` or `4k` on the connected account. When resolution is unspecified, apply the video quality defaults among the eligible HDR resolutions. If the user explicitly asks for `720p` HDR or another unavailable combination, explain the limitation and ask which setting to change before submission.
+- HDR requires a live-declared HDR-eligible resolution on the connected account (such as `1080p`, or another HDR resolution explicitly declared by `who_am_i`). Do not assume `4k` is supported unless `who_am_i` declares it. When resolution is unspecified, apply the video quality defaults among the eligible HDR resolutions. If the user explicitly asks for `720p` HDR, `4K`, or another unsupported resolution or combination, explain the limitation and ask which setting to change before submission; never silently downgrade.
 - Put HDR and resolution in separate entries in `arguments`, for example `{"name":"hdr","value":"hdr"}` and `{"name":"resolution","value":"1080p"}`. Show both in the settings for approval. Report the submitted mode and verify the result's actual HDR format only when output metadata is available.
 
 ## References and Elements

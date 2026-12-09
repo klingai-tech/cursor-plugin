@@ -31,7 +31,7 @@ Read [scene patterns](references/scene-patterns.md) for product, advertising, so
 
 - Element use requires explicit support for its resource type and binding argument in the selected model; do not infer it from the entry point name.
 - Image-to-video and omni reference distinguish first frame, tail frame, keyframes, identity or product reference, style, video, and audio. Pass only roles declared by the selected model and satisfy all conditional combination limits. Pure-text omni reference requires a model that permits no media input.
-- For saved voices in Omni Reference, resolve the selected ID through [voice library workflows](../kling-ai/references/asset-workflows.md) and check the slot accepts `VOICE_ID`.
+- For saved voices in Omni Reference, check live `tools/list` and `who_am_i` BEFORE calling `voice_*` or binding `VOICE_ID`, then resolve the selected ID through [voice library workflows](../kling-ai/references/asset-workflows.md) and confirm the slot accepts `VOICE_ID`. If the tool or `VOICE_ID` capability is absent or the server returns a rollout, allowlist, or permission refusal, explain that the feature is rolling out gradually and is not yet enabled for this account, then stop (no re-login, no switching region/channel, no retry, no `feedback`).
 - Check audio inputs, generated sound, and source-audio retention separately using the selected model's live fields. Apply its sound dependencies and shot controls as described in [model parameters](../kling-ai/references/model-parameters.md). Report the settings actually sent and claim audio or video quality only after inspecting the result.
 - Motion control requires a subject image. Choose exactly one motion source - a motion-library ID or a source video - as directed by the live tool. Use the core asset workflow to resolve library IDs and validate motion direction and duration.
 - A multi-shot plan is one confirmed video task. Do not submit one generation per shot unless the user explicitly approves separate tasks.
@@ -39,7 +39,7 @@ Read [scene patterns](references/scene-patterns.md) for product, advertising, so
 
 ## Quality defaults
 
-- Prefer `1080p` for normal delivery and supported `4k` for commercial, large-screen, or post-production work. Use `720p` for drafts, speed, credit savings, or model limitations. Never lower a higher live default.
+- Prefer live-supported `1080p` for normal delivery, and `4k` only when declared by `who_am_i` for commercial, large-screen, or post-production work. Use `720p` for drafts, speed, credit savings, or model limitations. Never assume `4k` is supported and never lower a higher live default; if the user requests an unsupported resolution such as `4K`, explain the limit and ask before changing resolution (never silently downgrade).
 - Use about 5 seconds for one action or shot, about 10 seconds for dialogue, a complete product action, or two connected beats, and longer only when supported and narratively necessary.
 - Honor explicit duration, ratio, resolution, and count before applying defaults. Pass an explicitly requested ratio when supported, including with a first frame. If unspecified, infer it from the destination or preserve the first-frame composition when allowed.
 - Use one primary camera movement in a five-second shot. Use multiple shots only when location, time, scale, or information state changes.

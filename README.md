@@ -102,8 +102,8 @@ or [中文](skills/kling-ai/references/prompt-examples.md#推荐提示词).
 ## Capabilities
 
 - Text-to-image, reference-guided editing, and coherent image series. If no image model is specified, prefer Kling Image 4.0 when it is available and meets the request, then consider the account's compatible default.
-- [Kling Image 4.0](https://kling.ai/quickstart/kling-image-4-user-guide) supports native 8K and Series Mode for up to 10 coherent images in one generation. Available settings follow the connected account's MCP capabilities.
-- Kling 4.0: text-to-video, first/last/intermediate keyframes, and Omni-Ref with images, videos, audio, and Elements. Outputs are 3–30 seconds and default to 720p. Accounts with access to 1080p or 4K can enable HDR output in text-to-video, image-to-video, and Omni-Ref.
+- [Kling Image 4.0](https://kling.ai/quickstart/kling-image-4-user-guide) supports Series Mode for up to 10 coherent images in one generation. Available resolutions and settings follow the connected account's live `who_am_i` MCP capabilities.
+- Kling 4.0: text-to-video, first/last/intermediate keyframes, and Omni-Ref with images, videos, audio, and Elements. Outputs are 3–30 seconds and default to 720p. Accounts with access to `1080p` or another live-declared HDR resolution can enable HDR output in text-to-video, image-to-video, and Omni-Ref.
 - Kling 4.0 Flash: text-to-video, single first-frame image-to-video, and Omni-Ref with images, videos, and Elements. Outputs are 3–20 seconds at 720p.
 - Kling Audio 1.0: use fast mode for a mixed track or professional mode for editable audio and four stems. Ask for MP3 or WAV downloads from a completed task. Availability depends on the connected account.
 - Both Omni-Ref models support smart shot splitting. Synchronized sound generation and source audio retention are mutually exclusive. Model availability and settings follow the connected account.
