@@ -1,7 +1,7 @@
 # Kling AI for Cursor
 
 Generate images, videos, and audio, reuse Elements, and track Kling tasks from Cursor
-Agent chat. This is the **Global** plugin on the `main` branch, version **1.5.0**.
+Agent chat. This is the **Global** plugin on the `main` branch, version **1.5.1**.
 Using a China account? See the [China plugin on the `cn` branch](https://github.com/klingai-tech/cursor-plugin/tree/cn).
 
 Creative requests first discover the complete tool declarations and remote workflow catalog, including text-only plans. Search misses, truncated results and incomplete declarations pause routing instead of enabling local fallback.
