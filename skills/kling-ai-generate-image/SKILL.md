@@ -41,7 +41,7 @@ When the user leaves model selection open, prefer Kling Image 4.0 if the account
 
 ## Quality defaults
 
-- Prefer live-supported `2k` for normal delivery, `4k` only when declared by `who_am_i` for commercial work, advertising, fine materials, or crop-heavy post-production, and `1k` only for drafts, speed, or credit savings. Never assume `4k` or `8K` is supported and never lower a higher live default; if the user requests an unsupported resolution such as `4K` or `8K`, explain the limit and ask before changing resolution (never silently downgrade).
+- Prefer live-supported `2k` for normal delivery (and `1k` only for drafts, speed, or credit savings); do not auto-escalate unrequested images to `4k` or `8K` as a quality tier, even on commercial, advertising, or fine-material prompts—use `4k` or `8K` only when explicitly requested by the user and declared by `who_am_i`. Never assume `4k` or `8K` is supported and never lower a higher live default; if the user requests an unsupported resolution such as `4K` or `8K`, explain the limit and ask before changing resolution (never silently downgrade).
 - Infer ratio from destination: `1:1` for square social or product media, `4:5` for portrait feeds, `9:16` for stories or vertical covers, and `16:9` for banners or thumbnails.
 - Generate one image unless the user requests more.
 - Unless the user explicitly requests text inside the generated image, prefer a clean image with intentional copy-safe space.
