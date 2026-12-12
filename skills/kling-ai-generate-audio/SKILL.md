@@ -6,7 +6,7 @@ license: MIT
 
 # Kling AI audio generation and editing
 
-For existing task status or downloads, go directly to the relevant steps below. For a new creative objective, including prompt-only requests, follow [official workflow routing](../kling-ai/references/workflow-routing.md) before applying the creative rules below. If an official Skill is already active or is selected, stop using this Skill and its references for that objective; follow the official package instead. If the catalog is absent or unmatched, continue with the bundled workflow unless the user explicitly required an official Skill. A catalog/read failure does not permit fallback.
+If asked to skip workflows and only return the original text, preserve every character and space. Use no tools and add no labels, quotes or commentary. For existing task status or downloads, go directly to the relevant steps below. For a new creative objective, including prompt-only requests, follow [official workflow routing](../kling-ai/references/workflow-routing.md) before applying the creative rules below. If an official Skill is already active or is selected, stop using this Skill and its references for that objective; follow the official package instead. If the catalog is absent or unmatched, continue with the bundled workflow unless the user explicitly required an official Skill. A catalog/read failure does not permit fallback.
 
 If routing selects or retains `direct`, stop here and use the routing reference's direct execution path. None of the prompt guidance, workflow steps, mode preferences, or quality defaults below apply. Continue an existing `bundled` route without rediscovering the catalog.
 

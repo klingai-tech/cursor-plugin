@@ -5,7 +5,7 @@ description: Write or refine Kling AI image prompts, or generate and edit images
 
 # Kling AI image generation
 
-Before using the creative rules below, follow [creative workflow routing](../kling-ai/references/workflow-routing.md), including prompt-only work and direct Skill invocation. Continue an existing route without rediscovery. A selected remote package owns the objective; stop using bundled creative guidance and follow its entry and required files. On `direct`, preserve the original prompt/settings and use execution checks only. Apply the creative defaults below only on `bundled`. Incomplete tool discovery or catalog/read failure blocks automatic local fallback.
+If asked to skip workflows and return text verbatim, return only that text, whitespace intact, without tool calls. Before using the creative rules below, follow [creative workflow routing](../kling-ai/references/workflow-routing.md), including prompt-only work and direct Skill invocation. Continue an existing route without rediscovery. A selected remote package owns the objective; stop using bundled creative guidance and follow its entry and required files. On `direct`, preserve the original prompt/settings and use execution checks only. Apply the creative defaults below only on `bundled`. Incomplete tool discovery or catalog/read failure blocks automatic local fallback.
 
 
 For prompt-only work, use [prompt construction](references/prompt-construction.md) to decide whether the prompt needs changes, then return it and finish. Preserve composition requirements such as left-side copy space. Skip MCP calls, submission-setting recommendations, and offers to generate. If generation needs a missing image, ask for it, explain its role, and stop there.
@@ -41,7 +41,7 @@ When the user leaves model selection open, prefer Kling Image 4.0 if the account
 
 ## Quality defaults
 
-- Prefer live-supported `2k` for normal delivery (and `1k` only for drafts, speed, or credit savings); do not auto-escalate unrequested images to `4k` or `8K` as a quality tier, even on commercial, advertising, or fine-material prompts—use `4k` or `8K` only when explicitly requested by the user and declared by `who_am_i`. Never assume `4k` or `8K` is supported and never lower a higher live default; if the user requests an unsupported resolution such as `4K` or `8K`, explain the limit and ask before changing resolution (never silently downgrade).
+- Use `2k` for normal delivery when supported, even if the model defaults higher. Reserve `1k` for drafts, speed or cost savings. Use `4k` or `8k` only when the user explicitly requests or approves that resolution and `who_am_i` supports it. Explain unsupported settings and ask before changing them.
 - Infer ratio from destination: `1:1` for square social or product media, `4:5` for portrait feeds, `9:16` for stories or vertical covers, and `16:9` for banners or thumbnails.
 - Generate one image unless the user requests more.
 - Unless the user explicitly requests text inside the generated image, prefer a clean image with intentional copy-safe space.

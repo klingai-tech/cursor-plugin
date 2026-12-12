@@ -10,7 +10,7 @@ test("the Global Cursor plugin satisfies its package contract", () => {
   assert.deepEqual(result, {
     name: "kling-ai",
     endpoint: "https://kling.ai/mcp/plugin",
-    version: "1.5.1"
+    version: "1.5.2"
   });
 });
 
