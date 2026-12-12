@@ -12,7 +12,7 @@ Read this before choosing a model for generation or a model recommendation. Stat
 
 ## Video candidates
 
-For text-driven video, query the discovered `text_to_video` and `omni_ref_video` models together. For image-driven video, compare `image_to_video` and `omni_ref_video`. Include omni for text-only requests and check its live media requirements. Include other discovered tools that could satisfy the request, with `motion_control` for motion transfer. Follow [video model routing](../../kling-ai-generate-video/references/model-routing.md) for eligibility and ranking.
+For text-driven video, query the discovered `text_to_video` and `omni_ref_video` models together. For image-driven video, compare `image_to_video` and `omni_ref_video`. Include omni for text-only requests and check its live media requirements. Include other discovered tools that could satisfy the request, with `motion_control` for motion transfer. Only on the bundled route, follow [video model routing](../../kling-ai-generate-video/references/model-routing.md) for eligibility and ranking.
 
 ## 音频候选
 

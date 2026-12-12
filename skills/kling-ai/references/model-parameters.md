@@ -45,7 +45,8 @@ value or supported input; build the result summary from those values afterward.
 
 Apply only when using actual/required reference inputs or Elements. Read [asset workflows](asset-workflows.md) for lookup and upload operations.
 
-- Map each real asset to its declared input slot and prompt reference. Distinguish first/tail frames, identity/product references, style, motion, and source material for editing. Follow the selected model's binding syntax; do not copy syntax from another model.
+- Distinguish first/tail frames, identity/product references, style, motion, and source material for editing. Follow the selected model's binding syntax; do not copy syntax from another model.
+- Before submission, verify a 1:1 match between required assets, slots and prompt roles. Preserve fixed frames, approved order and prompt numbering. For interchangeable image slots in multi-reference video, use a clear face or the whole featured product as `image_1` when available. Keep a compatible source video in its declared video slot.
 - For ordered keyframes, preserve frame order and describe motion between successive supplied states. Settle into the final state without overshoot or snapback unless requested. Do not invent intermediate-frame slots, timestamps, or a frame-count formula. A first frame controls the opening, not all subsequent camera movement.
 - Validate accepted resource origin, format, size, dimensions, and per-resource/total duration from live constraints. Inspect actual metadata when possible; never claim validation based only on filenames. Do not silently remove required assets after an upload failure or to fit a limit.
 - Call `element_get` before reuse and check the actual resource type. The model must declare both the binding argument and support for that Element type. Follow `elementSupport` restrictions on image/video types, individual and total counts, and conditions when reference video is present. An Element does not replace required image inputs; a video Element's cover is not a substitute for the video resource.
@@ -54,7 +55,7 @@ Apply only when using actual/required reference inputs or Elements. Read [asset 
 
 ## Sound and audio
 
-Check required sound behavior during [video model selection](../../kling-ai-generate-video/references/model-routing.md). Send only controls declared by the selected model. Omission of an optional field such as `music_prompt` does not guarantee silent output.
+Check required sound behavior against live capabilities. Only bundled selection uses [video model selection](../../kling-ai-generate-video/references/model-routing.md). Send only controls declared by the selected model. Omission of an optional field such as `music_prompt` does not guarantee silent output.
 
 - Distinguish newly generated sound, preserved source-video audio, silence, dialogue, and narration. Map them only to declared controls and values; a tool-level audio description does not establish support for every model.
 - If the model makes `enable_audio` and `keepOriginalSound` mutually exclusive, never enable both. Only send either field if declared. Explain incompatible user requirements rather than hiding the conflict in the prompt.

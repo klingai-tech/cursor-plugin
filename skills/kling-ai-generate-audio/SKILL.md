@@ -6,7 +6,7 @@ license: MIT
 
 # 可灵音频生成与编辑
 
-创作或只写提示词时，先按[创作流程路由](../kling-ai/references/workflow-routing.md)选择流程，续做时沿用已有选择。远端流程接管创作指导，直接执行保留用户给定的提示词和设置。仅在本地流程下使用[音频提示词与模式](references/audio-prompting-and-modes.md)的创作建议。所有生成请求均遵守[核心 Skill](../kling-ai/SKILL.md)的身份验证、授权与单次提交规则。
+明确跳过流程且只要原文时，仅返回原文，保留空白，不加引号、标题或说明，不调用工具。创作或只写提示词时，先按[创作流程路由](../kling-ai/references/workflow-routing.md)选择流程，续做时沿用已有选择。远端流程接管创作指导，直接执行保留用户给定的提示词和设置。仅在本地流程下使用[音频提示词与模式](references/audio-prompting-and-modes.md)的创作建议。所有生成请求均遵守[核心 Skill](../kling-ai/SKILL.md)的身份验证、授权与单次提交规则。
 
 - 用户只要文案时，直接交付台词或声音设计。无需查询账号、上传或提交。
 - 用户只想查看已有作品或下载时，用原任务的 `generationId` 查询。下载无需生成新任务。

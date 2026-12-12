@@ -1,6 +1,6 @@
 {
   "name": "kling-ai-cursor-plugin",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "private": true,
   "type": "module",
   "description": "在 Cursor 使用可灵 AI 生成图片、视频和音频。可灵 Audio 1.0 支持音色绑定、专业音频编辑、混音与分轨下载。",

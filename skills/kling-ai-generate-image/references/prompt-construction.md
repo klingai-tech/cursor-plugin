@@ -32,9 +32,10 @@ Describe what stays consistent across the series, such as the subject, outfit, o
 
 ## Exact text
 
+- For a new character or scene reference or a video first frame that needs no lettering, add `no text, no letters`. Skip this addition for verbatim prompts, requested copy, or real labels and logos that must remain visible.
 - Preserve user-provided copy verbatim.
 - When the user agrees to add text later, prepare a base image with intentional space for the copy.
-- For generated text, include the exact copy once with any specified placement, hierarchy, or language. Leave unspecified typography, color, and margins to the model. When adding one title, preserve existing labels. Add restrictions on other text only when requested. Check spelling and layout in the rendered image before judging accuracy.
+- For generated text, include the exact copy once with any specified placement, hierarchy, or language. Leave unspecified typography, color, and margins to the model. When adding one title, preserve existing labels. Check spelling and layout in the rendered image before judging accuracy.
 
 ## Controlled variants
 
