@@ -42,3 +42,42 @@ test("text-only entry cannot bypass read-only workflow routing", () => {
   const entry = readFileSync(resolve(root, 'skills/kling-ai/SKILL.md'), "utf8");
   assert.doesNotMatch(entry, /needs no MCP call|只写提示词或分镜时直接交付|仅创作时交付所需文本即结束/);
 });
+
+test("video, routing, and core skills document Kling 4.5 Preview defaults, member gating, draft_to_final_video, sampleInfo, and omni_ref_video editing rules", () => {
+  const rule = readFileSync(resolve(root, "rules/kling-ai.mdc"), "utf8");
+  const coreSkill = readFileSync(resolve(root, "skills/kling-ai/SKILL.md"), "utf8");
+  const videoSkill = readFileSync(resolve(root, "skills/kling-ai-generate-video/SKILL.md"), "utf8");
+  const modelRouting = readFileSync(resolve(root, "skills/kling-ai-generate-video/references/model-routing.md"), "utf8");
+  const contract = readFileSync(resolve(root, "skills/kling-ai/references/mcp-contract.md"), "utf8");
+  const workflows = readFileSync(resolve(root, "skills/kling-ai/references/tool-workflows.md"), "utf8");
+  const troubleshooting = readFileSync(resolve(root, "skills/kling-ai/references/troubleshooting.md"), "utf8");
+
+  assert.match(rule, /kling-video-v4_5_preview/);
+  assert.match(rule, /draft_to_final_video/);
+  for (const doc of [coreSkill, videoSkill, modelRouting]) {
+    assert.match(doc, /kling-video-v4_5_preview/);
+    assert.match(doc, /30s/);
+    assert.match(doc, /1080p/);
+    assert.match(doc, /AUTH\.MembershipNeed/);
+    assert.match(doc, /draft_to_final_video/);
+    assert.match(doc, /https:\/\/klingai\.com\/app\/membership\/membership-plan\?r=26/);
+    assert.match(doc, /Option 1/);
+    assert.match(doc, /Option 2/);
+    assert.doesNotMatch(doc, /https?:\/\/kling\.ai\b/);
+    assert.doesNotMatch(doc, /remain visible in (?:`who_am_i`|discovery).*for non-members|are visible in `who_am_i`.*for non-members/i);
+  }
+  for (const doc of [videoSkill, modelRouting, contract]) {
+    assert.match(doc, /source_work/);
+    assert.match(doc, /workRef/);
+    assert.match(doc, /canUpscaleFinal/);
+    assert.match(doc, /sampleInfo/);
+    assert.match(doc, /first_image/);
+    assert.match(doc, /700/);
+  }
+  assert.match(workflows, /draft_to_final_video/);
+  assert.match(coreSkill, /expireTip/);
+  assert.match(troubleshooting, /AUTH\.MembershipNeed/);
+  assert.match(troubleshooting, /https:\/\/klingai\.com\/app\/membership\/membership-plan\?r=26/);
+  assert.doesNotMatch(troubleshooting, /https?:\/\/kling\.ai\b/);
+  assert.doesNotMatch(troubleshooting, /remain visible in `who_am_i`.*for non-members/i);
+});

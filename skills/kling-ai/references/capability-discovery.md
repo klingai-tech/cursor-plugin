@@ -12,7 +12,7 @@ Read this before choosing a model for generation or a model recommendation. Stat
 
 ## Video candidates
 
-For text-driven video, query the discovered `text_to_video` and `omni_ref_video` models together. For image-driven video, compare `image_to_video` and `omni_ref_video`. Include omni for text-only requests and check its live media requirements. Include other discovered tools that could satisfy the request, with `motion_control` for motion transfer. Only on the bundled route, follow [video model routing](../../kling-ai-generate-video/references/model-routing.md) for eligibility and ranking.
+For text-driven video, query the discovered `text_to_video` and `omni_ref_video` models together. For image-driven video, compare `image_to_video` and `omni_ref_video`. Include `draft_to_final_video` for 480p-to-1080p draft upgrades (`canUpscaleFinal=true`), `omni_ref_video` for video modification/editing (no separate `video_edit` tool), and `motion_control` for motion transfer. Visibility and availability of `kling-video-v4_5_preview` and `draft_to_final_video` strictly follow live `who_am_i` and account membership (`query_membership_and_credits`): for some accounts they may not appear in `who_am_i` at all (invisible), while for other non-member accounts they may appear in `who_am_i` (visible) yet require active Kling membership (`AUTH.MembershipNeed`). Never assume `kling-video-v4_5_preview` is present without checking live `who_am_i`, never submit a model ID omitted from `who_am_i`, and check `query_membership_and_credits` before recommending or submitting member-only 4.5 Preview workflows. Only on the bundled route, follow [video model routing](../../kling-ai-generate-video/references/model-routing.md) for eligibility and ranking.
 
 ## 音频候选
 
