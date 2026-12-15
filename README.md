@@ -1,7 +1,7 @@
 # Kling AI for Cursor
 
 Generate images, videos, and audio, reuse Elements, and track Kling tasks from Cursor
-Agent chat. This is the **Global** plugin on the `main` branch, version **1.6.0**.
+Agent chat. This is the **Global** plugin on the `main` branch, version **1.6.1**.
 Using a China account? See the [China plugin on the `cn` branch](https://github.com/klingai-tech/cursor-plugin/tree/cn).
 
 Creative requests first discover the complete tool declarations and remote workflow catalog, including text-only plans. Search misses, truncated results and incomplete declarations pause routing instead of enabling local fallback.
@@ -78,6 +78,7 @@ Type `/kling-ai`, select the Skill, and send a prompt.
 
 - **Check the connection** · Check my Kling AI connection and available credits. Skip generation.
 - **Generate an image** · Create a 4:5 product poster of a glass perfume bottle in warm studio light. Show the settings and wait for confirmation.
+- **Kling 4.5 Preview video (members)** · Use Kling 4.5 Preview to generate a 30-second, 1080p cinematic video of a mech warrior slamming down from height as a shockwave scatters rubble and dust. (Active members only; if unavailable on your account, Cursor offers upgrading membership or downgrading to Kling 4.0 / 4.0 Flash.)
 - **Animate a reference** · Use the attached product photo as the first frame of a 5-second video. Keep the product fixed while the camera slowly pushes in.
 
 For reference-based requests, attach the image or video in chat and say how it
