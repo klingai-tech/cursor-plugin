@@ -10,7 +10,7 @@ test("the China Cursor plugin satisfies its package contract", () => {
   assert.deepEqual(result, {
     name: "kling-ai",
     endpoint: "https://klingai.com/mcp/plugin",
-    version: "1.6.0"
+    version: "1.6.1"
   });
 });
 
@@ -20,14 +20,14 @@ test("suggested prompts cover Image 4.0, both 4.0 video models, HDR, motions, an
   for (const [heading, expected] of [
     ["Suggested prompts", [
       /Kling Image 4\.0.*series of three images in one request/,
-      /Kling 4\.0 to generate a 20.*1080p with HDR output/,
+      /Kling 4\.5 Preview to generate a 30-second, 1080p/,
       /Kling 4\.0 Flash.*20-second, 720p/,
       /motion library/,
       /reusable Element/
     ]],
     ["推荐提示词", [
       /可灵图片 4\.0 一次生成 3 张连续组图/,
-      /可灵 4\.0 生成一段 20 秒、1080p 的 HDR/,
+      /可灵 4\.5 Preview 生成一段 30 秒、1080p/,
       /可灵 4\.0 Flash.*首帧.*20 秒、720p/,
       /动作库/,
       /可复用主体/
