@@ -78,7 +78,7 @@ Type `/kling-ai`, select the Skill, and send a prompt.
 
 - **Check the connection** · Check my Kling AI connection and available credits. Skip generation.
 - **Generate an image** · Create a 4:5 product poster of a glass perfume bottle in warm studio light. Show the settings and wait for confirmation.
-- **Kling 4.5 Preview video (members)** · Use Kling 4.5 Preview to generate a 30-second, 1080p cinematic video of a mech warrior slamming down from height as a shockwave scatters rubble and dust. (Active members only; if unavailable on your account, Cursor offers upgrading membership or downgrading to Kling 4.0 / 4.0 Flash.)
+- **Kling 4.5 Preview video** · Use Kling 4.5 Preview to generate a 30-second, 1080p cinematic video of a mech warrior slamming down from height as a shockwave scatters rubble and dust. (Availability, resolution, and duration follow live `who_am_i`: members default to 1080p/30s and non-members default to 480p/10s; if a requested tier-gated setting or model is unavailable, Cursor offers upgrading membership or using your account's live-supported settings or models.)
 - **Animate a reference** · Use the attached product photo as the first frame of a 5-second video. Keep the product fixed while the camera slowly pushes in.
 
 For reference-based requests, attach the image or video in chat and say how it

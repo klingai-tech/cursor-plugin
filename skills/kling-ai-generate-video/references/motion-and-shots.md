@@ -44,7 +44,7 @@ For a continuous hand-object interaction, frame the entire action path so the pa
 
 - 5 seconds: one action and one camera movement.
 - 10 seconds: one action with setup and result, or two simple connected beats.
-- 15–30 seconds (including `kling-video-v4_5_preview`'s `30`s active-member default) or up to 45 seconds (`3`–`45`s on `kling-video-v4_5_preview`): plan a compact multi-beat sequence only when the live model supports that duration.
+- 15–30 seconds (including `kling-video-v4_5_preview`'s `30`s member default; non-members default to `10`s per live `who_am_i`) or up to 45 seconds (`3`–`45`s on `kling-video-v4_5_preview` when allowed by live `who_am_i`): plan a compact multi-beat sequence only when the live model supports that duration.
 
 For multiple shots, give each shot a duration, framing, one narrative task, subject action, camera movement, and continuity anchor. Shot durations must sum to the total duration. The full plan is still one generation submission.
 

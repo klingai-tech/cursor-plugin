@@ -58,12 +58,15 @@ test("video, routing, and core skills document Kling 4.5 Preview defaults, membe
     assert.match(doc, /kling-video-v4_5_preview/);
     assert.match(doc, /30s/);
     assert.match(doc, /1080p/);
+    assert.match(doc, /480p/);
+    assert.match(doc, /10s/);
     assert.match(doc, /AUTH\.MembershipNeed/);
     assert.match(doc, /draft_to_final_video/);
     assert.match(doc, /https:\/\/kling\.ai\/app\/membership\/membership-plan\?r=26/);
     assert.match(doc, /Option 1/);
     assert.match(doc, /Option 2/);
     assert.doesNotMatch(doc, /klingai\.com/);
+    assert.doesNotMatch(doc, /query_membership_and_credits`? confirms a non-member/i);
     assert.doesNotMatch(doc, /remain visible in (?:`who_am_i`|discovery).*for non-members|are visible in `who_am_i`.*for non-members/i);
   }
   for (const doc of [videoSkill, modelRouting, contract]) {
