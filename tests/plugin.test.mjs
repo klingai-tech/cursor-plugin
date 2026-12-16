@@ -10,25 +10,27 @@ test("the Global Cursor plugin satisfies its package contract", () => {
   assert.deepEqual(result, {
     name: "kling-ai",
     endpoint: "https://kling.ai/mcp/plugin",
-    version: "1.6.1"
+    version: "1.6.2"
   });
 });
 
-test("suggested prompts cover Image 4.0, both 4.0 video models, HDR, motions, and Elements in both languages", () => {
+test("suggested prompts cover Image 4.0, Kling 4.5 Preview showcase flows, motions, and Elements in both languages", () => {
   const examples = readFileSync(new URL("../skills/kling-ai/references/prompt-examples.md", import.meta.url), "utf8");
 
   for (const [heading, expected] of [
     ["Suggested prompts", [
-      /Kling Image 4\.0.*series of three images in one request/,
-      /Kling 4\.5 Preview to generate a 30-second, 1080p/,
-      /Kling 4\.0 Flash.*20-second, 720p/,
+      /Kling Image 4\.0.*3 cinematic concept stills/,
+      /Kling 4\.5 Preview.*ancient Egyptian pyramids/,
+      /Kling 4\.5 Preview.*outfit photo.*UGC video/,
+      /Kling 4\.5 Preview.*Mona Lisa/,
       /motion library/,
       /reusable Element/
     ]],
     ["推荐提示词", [
-      /可灵图片 4\.0 一次生成 3 张连续组图/,
-      /可灵 4\.5 Preview 生成一段 30 秒、1080p/,
-      /可灵 4\.0 Flash.*首帧.*20 秒、720p/,
+      /可灵图片 4\.0 生成 3 张爆火中式天宫美学概念组图/,
+      /可灵 4\.5 Preview.*古埃及金字塔知识科普视频/,
+      /可灵 4\.5 Preview.*穿搭图片.*电商 UGC 视频/,
+      /可灵 4\.5 Preview.*中式天宫美学电影感视频/,
       /动作库/,
       /可复用主体/
     ]]
