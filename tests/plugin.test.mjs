@@ -10,7 +10,7 @@ test("the China Cursor plugin satisfies its package contract", () => {
   assert.deepEqual(result, {
     name: "kling-ai",
     endpoint: "https://klingai.com/mcp/plugin",
-    version: "1.6.2"
+    version: "1.6.3"
   });
 });
 
